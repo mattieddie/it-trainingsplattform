@@ -40,7 +40,7 @@ passend einen "Baut auf: ..."-Hinweis. Die Abhängigkeiten sind als
 
 **2. Netzwerk-Grundlagen** - wie Geräte sich finden
 - **Netzwerkpakete, TCP/UDP & OSI-Modell** ([modules/network-packets.html](modules/network-packets.html)) - Kapselung/Paketaufbau (inkl. detailliertem IP-Header-Bitfeld), TTL, interaktive TCP-Drei-Wege-Handschlag-Animation mit sichtbarem Paketinhalt (Flags/Seq/Ack, Abspielen/Schritt-für-Schritt), TCP-vs-UDP-Analogie-Grafik, OSI- vs. TCP/IP-Modell, inkl. OSI-Reihenfolge-Puzzle und Port-↔-Dienst-Zuordnungsspiel.
-- **Netzwerkgeräte & Routing** ([modules/network-devices.html](modules/network-devices.html)) - Hub/Switch/Router im Vergleich, interaktive ARP-Auflösung-Animation mit sichtbarem Paketinhalt (Broadcast-Request + Unicast-Reply), VLANs (Broadcast-Domänen-Trennung, Access- vs. Trunk-Port, 802.1Q-Tagging, Inter-VLAN-Routing), plus generierte Routing-Tabellen-Aufgaben (Longest Prefix Match).
+- **Netzwerkgeräte & Routing** ([modules/network-devices.html](modules/network-devices.html)) - Hub/Switch/Router im Vergleich, interaktive ARP-Auflösung-Animation mit sichtbarem Paketinhalt (Broadcast-Request + Unicast-Reply), VLANs (Broadcast-Domänen-Trennung, Access- vs. Trunk-Port, 802.1Q-Tagging, Inter-VLAN-Routing), plus generierte Routing-Tabellen-Aufgaben (Longest Prefix Match). Praxisaufgaben: 5 herunterladbare Filius-Projektdateien ([downloads/filius/](downloads/filius/)) mit je einem eingebauten Netzwerkfehler (fehlende Subnetzmaske, falsches Gateway, APIPA-Adresse, falsche Maske in der Weiterleitungstabelle, fehlendes Kabel) zum Finden/Beheben inkl. Modellantworten; dazu 3 frei zu bauende Cisco-Packet-Tracer-Aufgaben (VLANs/Router-on-a-Stick, dynamisches Routing mit OSPF, DHCP-Server auf dem Router).
 - **Subnetting-Trainer** ([modules/subnetting.html](modules/subnetting.html)) - generierte IP/CIDR-Aufgaben, drei Schwierigkeitsstufen, inkl. Bit-für-Bit-Aufschlüsselung einer Subnetzmaske.
 - **DNS & Domain-Konzepte** ([modules/dns-concepts.html](modules/dns-concepts.html)) - A/CNAME/TTL/Propagation, DNS over TLS (DoT) &amp; DNS over HTTPS (DoH) im Vergleich (inkl. der Kehrseite für Unternehmens-Monitoring), inkl. Domain-Konfigurator.
 - **DNS-Auflösung & DHCP-Prozess** ([modules/dns-dhcp-basics.html](modules/dns-dhcp-basics.html)) - interaktive Animationen mit sichtbarem Paketinhalt (Abspielen/Schritt-für-Schritt) des DHCP-DORA-Prozesses (inkl. Broadcast an mehrere Server) und der rekursiven DNS-Auflösung über Root-/TLD-/autoritativen Server, plus Referenztabelle aller DNS-Record-Typen, inkl. DORA-Reihenfolge-Puzzle und Record-Typ-↔-Zweck-Zuordnungsspiel. Zusätzlich **Praxislabor Teil 1**: echte DHCP/DNS-Testumgebung mit VMs aufbauen (Downloadlinks zu VirtualBox/Hyper-V, Windows-Server- und Windows-11-Evaluation-ISOs, Schritt-für-Schritt-Anleitung inkl. localStorage-Checkliste) - wird im Praxislabor Teil 2 (Active Directory) direkt weiterverwendet.
@@ -152,6 +152,8 @@ Transform-Anwendung, RayPack-Workflow) zur Veranschaulichung.
 │   ├── packaging-troubleshooting.html
 │   └── final-exam.html
 ├── images/                      Eingebundene Screenshots/Diagramme (siehe unten)
+├── downloads/
+│   └── filius/                  Herunterladbare Filius-Projektdateien (Netzwerkgeräte-Modul, Praxisaufgabe)
 └── .nojekyll                    Verhindert GitHub-Pages-Jekyll-Verarbeitung
 ```
 

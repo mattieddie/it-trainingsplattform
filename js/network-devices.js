@@ -614,4 +614,18 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("check-task-btn").addEventListener("click", checkTask);
   document.getElementById("new-task-btn").addEventListener("click", renderTask);
   document.getElementById("task-difficulty-select").addEventListener("change", renderTask);
+
+  initLabChecklist(document.getElementById("filius-lab-checklist"), "lab_filius_checklist", [
+    "Fehlersuche 1 gefunden & behoben (fehlende Subnetzmaske)",
+    "Fehlersuche 2 gefunden & behoben (falsches Gateway)",
+    "Fehlersuche 3 gefunden & behoben (falsche/APIPA-IP-Adresse)",
+    "Fehlersuche 4 gefunden & behoben (falsche Maske in der Weiterleitungstabelle)",
+    "Fehlersuche 5 gefunden & behoben (fehlendes Kabel)",
+  ]);
+
+  initLabChecklist(document.getElementById("packettracer-lab-checklist"), "lab_packettracer_checklist", [
+    "Aufgabe 1: VLANs + Inter-VLAN-Routing (Router-on-a-Stick) funktioniert",
+    "Aufgabe 2: Dynamisches Routing mit OSPF funktioniert",
+    "Aufgabe 3: DHCP-Server auf dem Router funktioniert",
+  ]);
 });

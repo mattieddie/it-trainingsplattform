@@ -355,6 +355,233 @@
 
     <div id="task-feedback" class="feedback-box hidden"></div>
   </div>
+
+  <div class="card">
+    <h3 class="mt-0">
+      🧩 Praxisaufgabe: Netzwerkfehler in Filius finden und beheben
+      <details class="info-toggle">
+        <summary>i</summary>
+        <div class="info-content">
+          <strong>Filius</strong> ist ein kostenloser, quelloffener
+          Netzwerksimulator (Universität Siegen) - anders als Packet
+          Tracer unten simuliert er keine echten Cisco-Geräte/-Befehle,
+          zeigt dafür aber sehr anschaulich einzelne Pakete, ARP-Anfragen
+          und Firewall-Entscheidungen auf Geräte-Ebene in Echtzeit.
+        </div>
+      </details>
+    </h3>
+    <p>
+      Alle 5 Dateien unten nutzen <strong>dasselbe Netzwerk</strong>: das
+      Ausgangsnetz <code class="mono">192.168.1.0/24</code> ist in 3
+      gleich grosse Teilnetze zu je 64 Adressen aufgeteilt
+      (<code class="mono">/26</code>), die über zwei Router mit
+      Punkt-zu-Punkt-Verbindungen (<code class="mono">/30</code>)
+      miteinander verbunden sind:
+    </p>
+    <table style="width:100%; border-collapse: collapse;">
+      <tr style="text-align:left; color: var(--text-muted); font-size:0.85rem;">
+        <th style="padding:4px 0;">Teilnetz</th><th>Netzadresse</th><th>Gateway</th><th>Geräte</th>
+      </tr>
+      <tr><td>NETZWERK1</td><td class="mono">192.168.1.0/26</td><td class="mono">192.168.1.1 (Router_NW1)</td><td>PC_NW1_1 bis PC_NW1_4</td></tr>
+      <tr><td>NETZWERK2</td><td class="mono">192.168.1.64/26</td><td class="mono">192.168.1.65 (Router_NW2)</td><td>PC_NW2_1, PC_NW2_2</td></tr>
+      <tr><td>NETZWERK3</td><td class="mono">192.168.1.128/26</td><td class="mono">192.168.1.129 (Router_NW3)</td><td>PC_NW3_1, PC_NW3_2</td></tr>
+    </table>
+    <p class="text-muted">
+      Router_NW1 und Router_NW2 sind über <code class="mono">192.168.1.192/30</code>
+      verbunden, Router_NW2 und Router_NW3 über
+      <code class="mono">192.168.1.196/30</code>. Jeder Router betreibt
+      zusätzlich einen eigenen Webserver mit Firewall-Plugin.
+    </p>
+
+    <h4>Vorbereitung</h4>
+    <ul class="lab-downloads">
+      <li>
+        <span class="lab-download-tag">Filius</span>
+        <a href="https://www.lernsoftware-filius.de/" target="_blank" rel="noopener">Filius - offizielle Website (kostenlos, benötigt Java)</a>
+      </li>
+    </ul>
+    <p>
+      Projekt-Datei öffnen: in Filius über <strong>Datei → Projekt
+      öffnen</strong> die heruntergeladene <code class="mono">.fls</code>-Datei
+      auswählen, danach unten rechts auf <strong>"Simulation
+      starten"</strong> klicken. Eine Geräte-Konfiguration prüfst/änderst
+      du per Rechtsklick auf das Gerät → <strong>Konfigurieren</strong>;
+      zum Testen eignet sich am PC ein Rechtsklick → <strong>Software
+      installieren/starten → Kommandozeile</strong> mit
+      <code class="mono">ping &lt;Ziel-IP&gt;</code>. Die Weiterleitungstabelle
+      eines Routers findest du in dessen Konfigurationsfenster unter dem
+      Reiter <strong>Routing</strong>.
+    </p>
+
+    <h4>Die 5 Fehlersuchen</h4>
+    <p class="text-muted">
+      Jede Datei enthält GENAU EINEN eingebauten Fehler gegenüber dem
+      oben beschriebenen Soll-Zustand. Lade die Datei herunter, finde den
+      Fehler in Filius und behebe ihn - mit "Modellantwort anzeigen"
+      kannst du deine Lösung danach gegenprüfen.
+    </p>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h4 class="mt-0">Fehlersuche 1 <a href="../downloads/filius/Netzwerk-Fehler-1.fls" download class="btn small" style="float:right;">⬇ Herunterladen</a></h4>
+      <p><strong>Symptom:</strong> <code class="mono">PC_NW1_4</code> erreicht weder Geräte in NETZWERK2 noch in NETZWERK3 - die anderen PCs in NETZWERK1 können das problemlos.</p>
+      <p class="text-muted"><strong>Hinweis:</strong> Vergleiche die Netzwerkkonfiguration von PC_NW1_4 mit einem funktionierenden Gerät im selben Teilnetz.</p>
+      <details class="info-toggle">
+        <summary>✅ Modellantwort anzeigen</summary>
+        <div class="info-content">
+          Bei <code class="mono">PC_NW1_4</code> ist die Subnetzmaske
+          gar nicht gesetzt. Ohne Subnetzmaske kann das Gerät nicht
+          entscheiden, ob ein Ziel im eigenen Teilnetz liegt oder über
+          das Gateway erreicht werden muss. <strong>Lösung:</strong>
+          Subnetzmaske auf <code class="mono">255.255.255.192</code>
+          setzen (passend zum /26-Netzplan).
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h4 class="mt-0">Fehlersuche 2 <a href="../downloads/filius/Netzwerk-Fehler-2.fls" download class="btn small" style="float:right;">⬇ Herunterladen</a></h4>
+      <p><strong>Symptom:</strong> <code class="mono">PC_NW1_4</code> erreicht keine Geräte ausserhalb von NETZWERK1, obwohl IP-Adresse und Subnetzmaske korrekt aussehen.</p>
+      <p class="text-muted"><strong>Hinweis:</strong> Prüfe, auf welche Adresse das Gateway von PC_NW1_4 gesetzt ist - gehört diese Adresse überhaupt zu einem echten Gerät im Netz?</p>
+      <details class="info-toggle">
+        <summary>✅ Modellantwort anzeigen</summary>
+        <div class="info-content">
+          Das Gateway von <code class="mono">PC_NW1_4</code> ist auf
+          <code class="mono">192.168.1.2</code> gesetzt - diese Adresse
+          gehört keinem Gerät im Netz (der echte Router Router_NW1 ist
+          <code class="mono">192.168.1.1</code>). Ohne erreichbares
+          Gateway kann PC_NW1_4 kein Paket in ein anderes Teilnetz
+          schicken. <strong>Lösung:</strong> Gateway auf
+          <code class="mono">192.168.1.1</code> korrigieren.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h4 class="mt-0">Fehlersuche 3 <a href="../downloads/filius/Netzwerk-Fehler-3.fls" download class="btn small" style="float:right;">⬇ Herunterladen</a></h4>
+      <p><strong>Symptom:</strong> <code class="mono">PC_NW1_1</code> erreicht gar niemanden - nicht einmal andere Geräte im selben Teilnetz NETZWERK1.</p>
+      <p class="text-muted"><strong>Hinweis:</strong> Schau dir die IP-Adresse von PC_NW1_1 ganz genau an - gehört sie überhaupt zum Adressbereich von NETZWERK1?</p>
+      <details class="info-toggle">
+        <summary>✅ Modellantwort anzeigen</summary>
+        <div class="info-content">
+          <code class="mono">PC_NW1_1</code> hat die IP-Adresse
+          <code class="mono">169.254.1.1</code> - das ist eine
+          <strong>APIPA-Adresse</strong> (Automatic Private IP
+          Addressing, der Bereich <code class="mono">169.254.0.0/16</code>,
+          den sich ein Windows-Gerät selbst vergibt, wenn es per DHCP
+          keine Antwort bekommt) und liegt komplett ausserhalb von
+          <code class="mono">192.168.1.0/26</code>. Damit ist das Gerät
+          faktisch in einem eigenen, isolierten Netz gefangen.
+          <strong>Lösung:</strong> IP-Adresse auf
+          <code class="mono">192.168.1.11</code> korrigieren.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h4 class="mt-0">Fehlersuche 4 <a href="../downloads/filius/Netzwerk-Fehler-4.fls" download class="btn small" style="float:right;">⬇ Herunterladen</a></h4>
+      <p><strong>Symptom:</strong> Von NETZWERK2 aus sind nur EINZELNE Adressen in NETZWERK3 erreichbar, die meisten Geräte dort (u.a. PC_NW3_1 und PC_NW3_2) aber nicht.</p>
+      <p class="text-muted"><strong>Hinweis:</strong> Das Problem liegt nicht an den Endgeräten - schau dir bei Router_NW2 die Weiterleitungstabelle (Reiter "Routing") an und vergleiche sie mit der Grösse von NETZWERK3.</p>
+      <details class="info-toggle">
+        <summary>✅ Modellantwort anzeigen</summary>
+        <div class="info-content">
+          Der Eintrag für NETZWERK3 in der Weiterleitungstabelle von
+          Router_NW2 ist mit der Subnetzmaske
+          <code class="mono">255.255.255.252</code> (/30, nur 4
+          Adressen) statt <code class="mono">255.255.255.192</code>
+          (/26, 64 Adressen) eingetragen. Nach dem Longest-Prefix-Match
+          passt die Route dadurch nur auf die ersten paar Adressen von
+          NETZWERK3 - alle anderen Hosts (wie .141 und .142) finden
+          keine passende Route. <strong>Lösung:</strong> Subnetzmaske
+          des Eintrags auf <code class="mono">255.255.255.192</code>
+          korrigieren.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h4 class="mt-0">Fehlersuche 5 <a href="../downloads/filius/Netzwerk-Fehler-5.fls" download class="btn small" style="float:right;">⬇ Herunterladen</a></h4>
+      <p><strong>Symptom:</strong> Kein Gerät in NETZWERK1 erreicht irgendetwas ausserhalb des eigenen Teilnetzes - obwohl die Konfiguration aller Geräte korrekt aussieht.</p>
+      <p class="text-muted"><strong>Hinweis:</strong> Prüfe in der Netzwerksicht die physische Verkabelung zwischen Router_NW1 und Router_NW2.</p>
+      <details class="info-toggle">
+        <summary>✅ Modellantwort anzeigen</summary>
+        <div class="info-content">
+          Das Kabel zwischen Router_NW1 und Router_NW2 (der
+          <code class="mono">192.168.1.192/30</code>-Verbindung) fehlt
+          komplett - konfigurationsseitig ist alles korrekt, es fehlt
+          aber die physische (simulierte) Verbindung selbst.
+          <strong>Lösung:</strong> Ein neues Kabel zwischen der
+          entsprechenden Schnittstelle von Router_NW1 und Router_NW2
+          ziehen.
+        </div>
+      </details>
+    </div>
+
+    <h4>Fortschritt</h4>
+    <div id="filius-lab-checklist"></div>
+  </div>
+
+  <div class="card">
+    <h3 class="mt-0">
+      🖧 Praxisaufgabe: Cisco Packet Tracer
+      <details class="info-toggle">
+        <summary>i</summary>
+        <div class="info-content">
+          Packet Tracer simuliert echte Cisco-IOS-Befehle auf echten
+          (virtuellen) Router-/Switch-Modellen - im Gegensatz zu Filius
+          oben lernst du hier die reale Kommandozeile, mit der in der
+          Praxis Netzwerkgeräte konfiguriert werden.
+        </div>
+      </details>
+    </h3>
+    <p>
+      Anders als bei den Filius-Dateien oben baust du diese 3 Aufgaben
+      <strong>selbst von Grund auf</strong> auf - es gibt keine
+      vorgefertigte Datei zum Herunterladen.
+    </p>
+    <ul class="lab-downloads">
+      <li>
+        <span class="lab-download-tag">Packet Tracer</span>
+        <a href="https://www.netacad.com/courses/packet-tracer" target="_blank" rel="noopener">Cisco Packet Tracer (kostenlos, Registrierung bei Cisco Networking Academy nötig)</a>
+      </li>
+    </ul>
+
+    <h4>Aufgabe 1: VLANs + Inter-VLAN-Routing (Router-on-a-Stick)</h4>
+    <p class="text-muted">Baut direkt auf den VLAN-Grundlagen oben auf.</p>
+    <ol>
+      <li>1 Router, 1 Switch und 4 PCs platzieren und verkabeln (PC1-4 an den Switch, Switch an den Router).</li>
+      <li>Am Switch: <code class="mono">PC1</code> und <code class="mono">PC2</code> per <code class="mono">switchport access vlan 10</code> in VLAN 10 ("Verwaltung"), <code class="mono">PC3</code> und <code class="mono">PC4</code> per <code class="mono">switchport access vlan 20</code> in VLAN 20 ("Gäste").</li>
+      <li>Den Port zum Router als Trunk konfigurieren: <code class="mono">switchport mode trunk</code>.</li>
+      <li>Am Router das Trunk-Interface in zwei Subinterfaces aufteilen, z.B. <code class="mono">interface g0/0.10</code> mit <code class="mono">encapsulation dot1Q 10</code> und IP <code class="mono">192.168.10.1/24</code>, sowie <code class="mono">g0/0.20</code> mit <code class="mono">encapsulation dot1Q 20</code> und IP <code class="mono">192.168.20.1/24</code>.</li>
+      <li>PCs passend konfigurieren (IP aus dem jeweiligen VLAN-Subnetz, Gateway = zugehöriges Subinterface).</li>
+      <li><strong>Verifikation:</strong> PC1 pingt PC2 (selbes VLAN, läuft nur über den Switch) UND PC3 (anderes VLAN, muss über den Router laufen) - beides muss erfolgreich sein.</li>
+    </ol>
+
+    <h4>Aufgabe 2: Dynamisches Routing mit OSPF</h4>
+    <p class="text-muted">Vergleich zur Weiterleitungstabelle oben in Filius - dort musste jede Route von Hand eingetragen werden.</p>
+    <ol>
+      <li>3 Router in einer Kette (wie bei den Filius-Dateien: Router A - Router B - Router C), jeder mit einem eigenen LAN (Switch + 1-2 PCs) dahinter.</li>
+      <li>Alle Schnittstellen (LAN + Verbindungen zwischen den Routern) mit passenden IP-Adressen/Subnetzmasken konfigurieren.</li>
+      <li>Auf jedem Router OSPF aktivieren: <code class="mono">router ospf 1</code>, danach pro angeschlossenem Netz <code class="mono">network &lt;Netzadresse&gt; &lt;Wildcard-Maske&gt; area 0</code>.</li>
+      <li><code class="mono">show ip route</code> auf jedem Router prüfen - die Routen zu den jeweils anderen beiden LANs sollten automatisch erscheinen (mit <code class="mono">O</code> markiert), ohne dass du sie von Hand eingetragen hast.</li>
+      <li><strong>Verifikation:</strong> Ping von einem PC im äussersten LAN zu einem PC im jeweils anderen äussersten LAN muss funktionieren.</li>
+      <li>Optional: eine Verbindung zwischen zwei Routern deaktivieren (<code class="mono">shutdown</code> am Interface) und beobachten, wie OSPF die Routing-Tabellen automatisch aktualisiert - ganz ohne manuelles Nachtragen wie bei der kaputten Route in Filius-Fehlersuche 4.</li>
+    </ol>
+
+    <h4>Aufgabe 3: DHCP-Server auf einem Cisco-Router</h4>
+    <p class="text-muted">Gleiche Grundidee wie im Praxislabor zu DHCP/DNS auf Windows Server (siehe Modul <a href="dns-dhcp-basics.html">DNS-Auflösung &amp; DHCP</a>) - diesmal nativ auf einem Cisco-Router statt auf Windows Server.</p>
+    <ol>
+      <li>1 Router, 1 Switch, mindestens 3 PCs.</li>
+      <li>Router-LAN-Interface mit fester IP/Subnetzmaske als Gateway konfigurieren (z.B. <code class="mono">192.168.50.1/24</code>).</li>
+      <li>DHCP-Pool anlegen: <code class="mono">ip dhcp pool LAN1</code>, darin <code class="mono">network 192.168.50.0 255.255.255.0</code> und <code class="mono">default-router 192.168.50.1</code>.</li>
+      <li>Die Gateway-Adresse selbst von der Vergabe ausschliessen: <code class="mono">ip dhcp excluded-address 192.168.50.1 192.168.50.1</code>.</li>
+      <li>An allen PCs auf "DHCP" statt statischer IP umstellen.</li>
+      <li><strong>Verifikation:</strong> <code class="mono">ipconfig</code> im PC-Terminal zeigt eine automatisch zugewiesene IP aus dem Pool; <code class="mono">show ip dhcp binding</code> am Router zeigt die vergebenen Adressen.</li>
+    </ol>
+
+    <h4>Fortschritt</h4>
+    <div id="packettracer-lab-checklist"></div>
+  </div>
+
   <div id="next-module-nav" class="next-module-nav"></div>
 </main>
 
