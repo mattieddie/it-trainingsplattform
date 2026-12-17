@@ -204,11 +204,16 @@ document.addEventListener("DOMContentLoaded", () => {
   renderQuiz();
   document.getElementById("check-quiz-btn").addEventListener("click", checkQuiz);
 
-  initLabChecklist(document.getElementById("sccm-lab-checklist"), "lab_sccm_checklist", [
-    "Weg gewählt: Evaluation Lab Kit ODER manuell auf SRV01",
-    "(Weg B) SQL Server auf SRV01 installiert",
-    "(Weg B) Configuration Manager als eigenständiger Primärstandort installiert",
-    "(Weg B) CL01 als Client registriert",
+  initLabChecklist(document.getElementById("sccm-lab-checklist"), "lab_sccm_checklist_v3", [
+    "'System Management'-Container in AD angelegt (ADSI Edit)",
+    "AD-Schema erweitert (extadsch.exe, ExtADSch.log erfolgreich)",
+    "IIS/.NET/BITS/RDC-Rollen auf SRV01 installiert",
+    "Windows ADK + WinPE Add-on installiert",
+    "SQL Server installiert + Cumulative Update eingespielt",
+    "SSMS installiert, SQL-Server-Memory begrenzt",
+    "WSUS-Rolle installiert (SQL-Datenbank, nicht WID)",
+    "Configuration Manager als eigenständiger Primärstandort installiert",
+    "CL01 als Client registriert",
     "Collection für die OU Support angelegt",
     "Application für 7-Zip inkl. Erkennungsregel angelegt",
     "Deployment (Erforderlich) auf die Collection erstellt",
